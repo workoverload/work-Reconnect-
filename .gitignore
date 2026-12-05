@@ -1,0 +1,22 @@
+# Local secrets & environment variables (never upload to GitHub)
+secrets.js
+config.local.js
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Local IDE & tooling state
+.vscode/
+.aura/
+
+# Dependencies & build output
+node_modules/
+dist/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.log

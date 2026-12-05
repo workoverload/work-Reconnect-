@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reconnect Work</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- LANDING -->
+  <div id="landing" class="page active">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-icon">RW</div>
+        <span>Reconnect Work</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn-nav" onclick="toggleLang()" id="langBtn">اردو</button>
+        <button class="btn-nav" onclick="showAuth()" data-t="getStarted">Get Started</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Find Work.<br>Do Work.<br>Grow Together.</h1>
+        <p>Reconnect Work connects clients with skilled workers. Painter, Electrician, Plumber — all in one place.</p>
+        <div class="hero-buttons">
+          <button class="btn primary large" onclick="showAuth()" data-t="getStarted">Get Started</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card">Painter Available • Lahore</div>
+        <div class="floating-card delay">Electrician Matched • Karachi</div>
+        <div class="floating-card delay2">Plumber Accepted • Islamabad</div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Choose Role</h3><p>Client or Worker</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Post or Accept</h3><p>Client posts job, Worker accepts</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Work Done</h3><p>Simple and fast</p></div>
+      </div>
+    </section>
+    <footer><p>© 2026 Reconnect Work</p></footer>
+  </div>
+
+  <!-- AUTH -->
+  <div id="auth" class="page">
+    <div class="auth-box">
+      <div class="logo center">
+        <div class="logo-icon">RW</div>
+        <span>Reconnect Work</span>
+      </div>
+      <div style="text-align:right;margin-bottom:10px">
+        <button class="btn-text" onclick="toggleLang()" id="langBtn2">اردو / English</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="login" data-t="login">Login</button>
+        <button class="tab" data-tab="register" data-t="register">Register</button>
+      </div>
+
+      <form id="login-form" class="form active">
+        <input type="email" id="login-email" placeholder="Email" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button type="submit" class="btn primary full" data-t="login">Login</button>
+      </form>
+
+      <form id="register-form" class="form">
+        <input type="text" id="reg-name" placeholder="Full Name" required>
+        <input type="email" id="reg-email" placeholder="Email" required>
+        <input type="password" id="reg-password" placeholder="Password" required>
+        <select id="reg-role" required>
+          <option value="">Select Role</option>
+          <option value="client">Client - I need work done</option>
+          <option value="worker">Worker - I want to do work</option>
+        </select>
+        <div id="worker-extra" class="hidden">
+          <input type="text" id="reg-city" placeholder="City / Area">
+          <input type="text" id="reg-phone" placeholder="Phone Number">
+          <div class="skill-grid">
+            <label><input type="checkbox" value="Painter"> Painter</label>
+            <label><input type="checkbox" value="Electrician"> Electrician</label>
+            <label><input type="checkbox" value="Plumber"> Plumber</label>
+            <label><input type="checkbox" value="Carpenter"> Carpenter</label>
+            <label><input type="checkbox" value="Mason"> Mason</label>
+            <label><input type="checkbox" value="Cleaner"> Cleaner</label>
+          </div>
+        </div>
+        <button type="submit" class="btn primary full" data-t="create">Create Account</button>
+      </form>
+      <p id="auth-msg" class="msg"></p>
+      <button class="btn-text" onclick="showLanding()">← Back</button>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="page">
+    <aside class="sidebar">
+      <div class="logo small">
+        <div class="logo-icon">RW</div>
+        <span>Reconnect</span>
+      </div>
+      <nav id="nav-links"></nav>
+      <button class="btn secondary full" id="logout" data-t="logout">Logout</button>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <h2 id="page-title">Dashboard</h2>
+        <div id="user-pill"></div>
+      </header>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <script src="secrets.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
